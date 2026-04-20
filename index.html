@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DEJUR DESIGN | مستقبل التصميم الذكي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --dark: #0a0a0a; }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--dark); color: #e5e7eb; overflow-x: hidden; }
+        .gold-text { background: linear-gradient(135deg, #fceabb 0%, #f8b500 50%, #fceabb 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-bg { background: linear-gradient(135deg, #d4af37 0%, #f2d06b 100%); color: #000; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(212, 175, 55, 0.1); }
+        .btn-main { transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .btn-main:active { transform: scale(0.92); }
+        .loading-ring { border: 3px solid rgba(212, 175, 55, 0.1); border-top: 3px solid var(--gold); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .nav-item { transition: 0.3s; cursor: pointer; }
+        .nav-item:hover { color: var(--gold); transform: translateY(-3px); }
+    </style>
+</head>
+<body class="pb-24">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 glass px-6 py-5 flex justify-between items-center border-b border-gold/10">
+        <div class="flex flex-col">
+            <h1 class="text-2xl font-black tracking-widest gold-text">DEJUR <span class="text-white">DESIGN</span></h1>
+            <span class="text-[10px] text-gray-500 uppercase tracking-widest">The Elite AI Artistry</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <div class="text-[10px] bg-white/5 border border-white/10 px-3 py-1 rounded-full">
+                <span id="rank">مبتدئ 💎</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="p-5 max-w-lg mx-auto space-y-10">
+        
+        <!-- Welcome Area -->
+        <section class="text-center space-y-2">
+            <p class="text-gray-400 text-sm">أهلاً بك في عالم الإبداع، ماذا سنصنع اليوم؟</p>
+        </section>
+
+        <!-- Main Creative Box -->
+        <section class="space-y-6">
+            <div class="relative group">
+                <textarea id="promptInput" rows="5" class="w-full bg-white/5 border border-white/10 rounded-[2rem] p-6 text-white focus:ring-2 focus:ring-gold outline-none text-sm transition-all shadow-2xl placeholder:text-gray-600" placeholder="اكتب فكرتك هنا... دع DEJUR يبهرك!"></textarea>
+                <div class="absolute bottom-4 left-4 flex gap-2">
+                    <button onclick="surpriseMe()" class="bg-gold/10 hover:bg-gold/20 text-gold text-[10px] font-bold px-4 py-2 rounded-full border border-gold/20 transition">
+                        <i class="fas fa-wand-magic-sparkles ml-1"></i> فاجئني
+                    </button>
+                </div>
+            </div>
+
+            <!-- Enhanced Options -->
+            <div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+                <button onclick="applyStyle('cinematic lighting, hyper realistic, 8k')" class="glass px-5 py-2.5 rounded-full text-[11px] whitespace-nowrap">📸 واقعي</button>
+                <button onclick="applyStyle('cyberpunk city, neon, 3d render')" class="glass px-5 py-2.5 rounded-full text-[11px] whitespace-nowrap">🌆 سايبربانك</button>
+                <button onclick="applyStyle('studio ghibli, anime style, soft colors')" class="glass px-5 py-2.5 rounded-full text-[11px] whitespace-nowrap">🏮 أنمي</button>
+                <button onclick="applyStyle('luxury gold design, elegant, premium')" class="glass px-5 py-2.5 rounded-full text-[11px] whitespace-nowrap">👑 فخامة</button>
+            </div>
+
+            <button onclick="generate()" id="mainBtn" class="w-full gold-bg py-5 rounded-2xl font-black text-black text-lg shadow-2xl shadow-gold/20 btn-main flex items-center justify-center gap-3">
+                إنشاء التصميم الحصري
+            </button>
+        </section>
+
+        <!-- Visual Result -->
+        <section id="resultArea" class="hidden">
+            <div class="glass p-3 rounded-[3rem] overflow-hidden relative group">
+                <div id="loader" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/90 backdrop-blur-xl rounded-[2.5rem]">
+                    <div class="loading-ring mb-4"></div>
+                    <p class="text-gold text-xs font-bold animate-pulse tracking-widest">DEJUR IS CREATING...</p>
+                </div>
+                <img id="outputImage" class="w-full h-auto rounded-[2.5rem] shadow-2xl transition-all duration-700">
+                
+                <div class="flex gap-3 mt-5 p-2">
+                    <button onclick="downloadImg()" class="flex-1 bg-white text-black py-4 rounded-2xl font-black text-sm uppercase tracking-tighter">
+                        <i class="fas fa-download ml-2"></i> حفظ العمل
+                    </button>
+                    <button onclick="share()" class="w-16 bg-white/5 py-4 rounded-2xl flex items-center justify-center border border-white/10 text-gold">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <div class="flex justify-around items-center glass p-6 rounded-3xl text-center">
+            <div>
+                <div class="text-gold font-black" id="countDisplay">0</div>
+                <div class="text-[10px] text-gray-500 uppercase">تصاميمك</div>
+            </div>
+            <div class="w-[1px] h-10 bg-white/10"></div>
+            <div>
+                <div class="text-gold font-black">∞</div>
+                <div class="text-[10px] text-gray-500 uppercase">رصيد مجاني</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Menu -->
+    <nav class="fixed bottom-6 left-6 right-6 z-50 glass py-4 px-10 rounded-[2.5rem] border border-white/10 flex justify-between items-center">
+        <i class="fas fa-home nav-item text-gold"></i>
+        <i class="fas fa-layer-group nav-item text-gray-500"></i>
+        <i class="fas fa-compass nav-item text-gray-500"></i>
+        <i class="fas fa-user nav-item text-gray-500"></i>
+    </nav>
+
+    <script>
+        let count = 0;
+        const styles = [
+            "رجل آلي في العصور الوسطى رسم زيتي",
+            "مدينة مستقبلية تحت الماء نيون",
+            "رائد فضاء يكتشف كوكب من الكريستال",
+            "سيارة رياضية مصنوعة من الذهب الخالص",
+            "بوابة زمنية في وسط غابة مظلمة"
+        ];
+
+        function surpriseMe() {
+            const random = styles[Math.floor(Math.random() * styles.length)];
+            document.getElementById('promptInput').value = random;
+        }
+
+        function applyStyle(style) {
+            const input = document.getElementById('promptInput');
+            input.value += ", " + style;
+        }
+
+        async function generate() {
+            const prompt = document.getElementById('promptInput').value;
+            if(!prompt) return alert("سيد ديجور، من فضلك ضع وصفاً لتصاميمك!");
+
+            const btn = document.getElementById('mainBtn');
+            const resultArea = document.getElementById('resultArea');
+            const loader = document.getElementById('loader');
+            const img = document.getElementById('outputImage');
+
+            resultArea.classList.remove('hidden');
+            loader.classList.remove('hidden');
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            const seed = Math.floor(Math.random() * 999999);
+            const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1080&height=1350&nologo=true&seed=${seed}`;
+
+            const tempImg = new Image();
+            tempImg.src = url;
+            tempImg.onload = () => {
+                img.src = url;
+                loader.classList.add('hidden');
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+                count++;
+                document.getElementById('countDisplay').innerText = count;
+                if(count > 5) document.getElementById('rank').innerText = "مصمم محترف 🔥";
+                window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
+            };
+        }
+
+        function downloadImg() {
+            const link = document.createElement('a');
+            link.href = document.getElementById('outputImage').src;
+            link.download = `DEJUR_DESIGN_${Date.now()}.jpg`;
+            link.click();
+        }
+
+        function share() {
+            alert("تم نسخ رابط العمل الفني لـ DEJUR DESIGN!");
+        }
+    </script>
+</body>
+</html>
